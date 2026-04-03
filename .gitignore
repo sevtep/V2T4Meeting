@@ -1,0 +1,39 @@
+# Models (large binary files — download on first run)
+models/
+
+# Audio/video files
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.flac
+*.ogg
+*.mkv
+*.avi
+*.aac
+*.wma
+*.webm
+
+# Output files
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# PyInstaller
+*.spec
+
+# Settings with tokens
+settings.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
