@@ -21,37 +21,39 @@ A desktop GUI for transcribing meeting recordings to text, powered by [WhisperX]
 - NVIDIA GPU with 4+ GB VRAM (CPU mode also supported)
 - FFmpeg
 
-## Setup
+## Quick Start
 
-### 1. Create conda environment
+### 1. Install (one-time)
+
+Double-click `install.bat`, or run manually:
 
 ```bash
 conda create -n whisperx python=3.11 -y
-```
-
-### 2. Install PyTorch with CUDA
-
-```bash
-# For NVIDIA GPU (CUDA 12.4)
+conda activate whisperx
 pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
-
-# For CPU only
-pip install torch torchaudio
-```
-
-### 3. Install WhisperX and GUI dependencies
-
-```bash
-pip install whisperx customtkinter
-```
-
-### 4. Install FFmpeg
-
-```bash
+pip install whisperx customtkinter pyinstaller
 winget install ffmpeg
 ```
 
-### 5. (Optional) Speaker Diarization
+### 2. Build launcher exe
+
+```bash
+conda activate whisperx
+python build.py
+```
+
+This creates `dist/Voice2Text4Meeting.exe` (~5 MB). Copy it to the project folder.
+
+### 3. Run
+
+Double-click `Voice2Text4Meeting.exe`, or:
+
+```bash
+conda activate whisperx
+python gui.py
+```
+
+### 4. (Optional) Speaker Diarization
 
 To identify different speakers in a recording:
 
@@ -60,21 +62,16 @@ To identify different speakers in a recording:
 3. Accept the model agreements:
    - [pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1)
    - [pyannote/segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0)
-4. Enter the token in the app's **Settings** dialog
+4. Enter the token in the app **Settings**, or set `HF_TOKEN` environment variable
 
 ## Usage
 
-```bash
-conda activate whisperx
-python gui.py
-```
-
-1. Click **Browse** to select an audio/video file (mp3, mp4, wav, m4a, etc.)
+1. Click **Browse** to select an audio/video file
 2. Choose output folder
 3. Select model (large-v2 recommended for best quality)
 4. Click **Start**
 
-Output files will be saved to the output folder.
+Click **Env** to check if all dependencies are properly installed.
 
 ## Models
 
@@ -97,6 +94,20 @@ Models are downloaded automatically on first use and cached in the `models/` fol
 - `.srt` — Subtitles with timestamps
 - `.json` — Full data with word-level timestamps
 
+## Project Structure
+
+```
+V2T4Meeting/
+├── gui.py              ← Main GUI application
+├── launcher.py         ← Lightweight exe launcher
+├── build.py            ← Build script (creates exe)
+├── transcribe.py       ← CLI version
+├── install.bat         ← One-time environment setup
+├── models/             ← Auto-downloaded, git-ignored
+├── output/             ← Transcription results, git-ignored
+└── settings.json       ← User settings, git-ignored
+```
+
 ## License
 
-For personal and educational use.
+MIT License - see [LICENSE](LICENSE) for details.

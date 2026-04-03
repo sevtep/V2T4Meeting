@@ -24,8 +24,11 @@ __pycache__/
 dist/
 build/
 
-# PyInstaller
+# PyInstaller / build artifacts
 *.spec
+*.exe
+dist/
+build/
 
 # Settings with tokens
 settings.json
